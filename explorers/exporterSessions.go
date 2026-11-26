@@ -126,7 +126,6 @@ func (exp *ExporterSessions) getSessions() (sesData []map[string]string, err err
 
 	param = append(param, "session", "list")
 	param = exp.appendLogPass(param)
-
 	param = append(param, fmt.Sprintf("--cluster=%v", exp.GetClusterID()))
 
 	// #nosec G204 -- путь к rac и параметры команды берутся из доверенного файла настроек

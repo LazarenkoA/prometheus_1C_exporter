@@ -2,6 +2,7 @@ package exporter
 
 import (
 	"context"
+	"github.com/stretchr/testify/require"
 	"os/exec"
 	"reflect"
 	"testing"
@@ -397,10 +398,12 @@ func Test_collectingMetrics(t *testing.T) {
 	<-freeze
 	exp.mx.RLock()
 
-	assert.Equal(t, int64(10), exp.buff["590"].memorycurrent)
-	assert.Equal(t, int64(130), exp.buff["590"].durationcurrentdbms)
-	assert.Equal(t, int64(112815764), exp.buff["590"].readtotal)
-	assert.False(t, exp.buff["590"].lastSeen.IsZero())
+	require.Len(t, exp.buff, 2)
+
+	assert.Equal(t, int64(10), exp.buff["f028ea3e-5402-4f15-8194-34cb70bca0c4"].memorycurrent)
+	assert.Equal(t, int64(130), exp.buff["f028ea3e-5402-4f15-8194-34cb70bca0c4"].durationcurrentdbms)
+	assert.Equal(t, int64(112815764), exp.buff["f028ea3e-5402-4f15-8194-34cb70bca0c4"].readtotal)
+	assert.False(t, exp.buff["f028ea3e-5402-4f15-8194-34cb70bca0c4"].lastSeen.IsZero())
 	assert.NotContains(t, exp.buff, "100")
 
 	exp.mx.RUnlock()
@@ -455,7 +458,57 @@ cpu-time-current                 : 0
 cpu-time-last-5min               : 31
 cpu-time-total                   : 59852
 data-separation                  : ''
-client-ip                        : 193.56.75.213, 193.56.75.213`
+client-ip                        : 193.56.75.213, 193.56.75.213
+
+ session                          : s028fa3e-5402-4f15-8194-34cb703ca0c4
+session-id                       : 590
+infobase                         : 8rerere
+connection                       : 00000000-0000-0000-0000-000000000000
+process                          : 00000000-0000-0000-0000-000000000000
+	user-name                        : 9002013361_167
+host                             :
+	app-id                           : 1CV8C
+locale                           : ru_RU
+	started-at                       : 2025-03-03T14:17:30
+	last-active-at                   : 2025-03-03T16:24:26
+hibernate                        : no
+	passive-session-hibernate-time   : 1200
+	hibernate-session-terminate-time : 86400
+	blocked-by-dbms                  : 0
+	blocked-by-ls                    : 0
+	bytes-all                        : 3206468
+	bytes-last-5min                  : 17111
+	calls-all                        : 1221
+	calls-last-5min                  : 5
+	dbms-bytes-all                   : 272061205
+	dbms-bytes-last-5min             : 10455683
+	db-proc-info                     :
+	db-proc-took                     : 0
+	db-proc-took-at                  :
+	duration-all                     : 100430
+	duration-all-dbms                : 24372
+	duration-current                 : 0
+	duration-current-dbms            : 130
+	duration-last-5min               : 2349
+	duration-last-5min-dbms          : 247
+	memory-current                   : 10
+	memory-last-5min                 : 2297385
+	memory-total                     : 268360299
+	read-current                     : 0
+	read-last-5min                   : 204
+	read-total                       : 112815764
+	write-current                    : 0
+	write-last-5min                  : 8789779
+	write-total                      : 175335554
+	duration-current-service         : 0
+	duration-last-5min-service       : 32
+	duration-all-service             : 1926
+	current-service-name             :
+	cpu-time-current                 : 0
+	cpu-time-last-5min               : 31
+	cpu-time-total                   : 59852
+	data-separation                  : ''
+	client-ip                        : 193.56.75.213, 193.56.75.213`
 }
 
 func testDatasession2() string {

@@ -104,10 +104,11 @@ func (exp *ExporterSessionsData) collectingMetrics(delay time.Duration) {
 			dbmsbytesall := item["dbms-bytes-all"]
 			callsall := item["calls-all"]
 			sessionid := item["session-id"]
+			key := item["session"]
 
 			exp.mx.Lock()
-			if v, ok := exp.buff[sessionid]; !ok {
-				exp.buff[sessionid] = &sessionsData{
+			if v, ok := exp.buff[key]; !ok {
+				exp.buff[key] = &sessionsData{
 					basename:            exp.findBaseName(item["infobase"]),
 					appid:               appid,
 					host:                host,
@@ -145,7 +146,7 @@ func (exp *ExporterSessionsData) collectingMetrics(delay time.Duration) {
 				v.memorytotal = max(v.memorytotal, atoi(memorytotal))
 				v.callsall = max(v.callsall, atoi(callsall))
 				v.lastSeen = now
-				exp.buff[sessionid] = v
+				exp.buff[key] = v
 			}
 			exp.mx.Unlock()
 		}
