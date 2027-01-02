@@ -14,10 +14,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
 
-    - name: Set up Go 1.24
+    - name: Set up Go 1.25
       uses: actions/setup-go@v1
       with:
-        go-version: 1.24
+        go-version: 1.25
       id: go
 
     - name: Check out code into the Go module directory
@@ -41,7 +41,7 @@ jobs:
     - name: Set up Go 1.24
       uses: actions/setup-go@v1
       with:
-        go-version: 1.24
+        go-version: 1.25
       id: go
     - name: golangci-lint
       uses: golangci/golangci-lint-action@v7
